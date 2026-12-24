@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Still — Make room for what matters</title>
+  <meta name="description" content="Still is a calm focus timer with a simple task list. No account, no noise. Your work stays in your browser.">
+  <meta name="theme-color" content="#f4efe4">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="Still, home">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" rx="12" fill="currentColor"/>
+          <path d="M29.5 10.5c-10.8 0-17.8 4.6-17.8 13.3 0 3.3 2 5.9 5.4 5.9 8.2 0 12.4-7.2 12.4-19.2Z" fill="#F7F1E4"/>
+          <path d="M13.8 29.2c3.2-5.7 6.9-9.4 11.9-12.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+        </svg>
+        <span>Still</span>
+      </a>
+      <p class="today" id="todayLabel">Today</p>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>A quiet place to begin</p>
+        <h1 id="hero-title">Make room for <em>what matters.</em></h1>
+        <p class="hero-copy">One gentle timer, one short list. Pick a small task, settle in, and let the rest wait.</p>
+      </section>
+
+      <div class="workspace">
+        <section class="card timer-card" id="timerCard" data-mode="focus" data-running="false" aria-label="Focus timer">
+          <div class="mode-tabs" role="group" aria-label="Timer mode">
+            <button class="mode-btn" type="button" data-mode="focus" aria-pressed="true">Focus</button>
+            <button class="mode-btn" type="button" data-mode="short" aria-pressed="false">Short rest</button>
+            <button class="mode-btn" type="button" data-mode="long" aria-pressed="false">Long rest</button>
+          </div>
+
+          <div class="timer-stage">
+            <div class="timer-ring" aria-hidden="true">
+              <svg viewBox="0 0 320 320" focusable="false">
+                <circle class="ring-track" cx="160" cy="160" r="142"/>
+                <circle class="ring-progress" id="ringProgress" cx="160" cy="160" r="142" pathLength="100"/>
+              </svg>
+            </div>
+            <div class="timer-face">
+              <span class="timer-kicker" id="timerKicker">Focus</span>
+              <span class="timer-display" id="timerDisplay" role="timer">25:00</span>
+              <span class="timer-sub" id="timerSub">25 minutes of quiet</span>
+            </div>
+          </div>
+
+          <div class="timer-controls">
+            <button class="btn btn-primary" id="toggleBtn" type="button">
+              <svg class="icon icon-play" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 5.6v12.8a.8.8 0 0 0 1.2.7l10.4-6.4a.8.8 0 0 0 0-1.4L9.2 4.9A.8.8 0 0 0 8 5.6Z" fill="currentColor"/>
+              </svg>
+              <svg class="icon icon-pause" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="6.5" y="5" width="4" height="14" rx="1.3" fill="currentColor"/>
+                <rect x="13.5" y="5" width="4" height="14" rx="1.3" fill="currentColor"/>
+              </svg>
+              <span id="toggleLabel">Start</span>
+            </button>
+            <button class="btn btn-icon" id="resetBtn" type="button" aria-label="Reset timer" title="Reset timer" disabled>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/>
+                <path d="M4.5 4.5v4.2h4.2"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="session-row">
+            <div class="session-info">
+              <span class="session-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M19 5c-8 0-12 3.4-12 8.5 0 2.3 1.5 4 3.8 4C16.4 17.5 19 12.4 19 5Z" fill="currentColor" stroke="none"/>
+                  <path d="M6 20c2-4 4.8-7 9-9.6"/>
+                </svg>
+              </span>
+              <p class="session-label">Focus sessions today</p>
+            </div>
+            <p class="session-value" id="sessionCount">0</p>
+          </div>
+        </section>
+
+        <section class="card task-card" aria-labelledby="task-heading">
+          <div class="task-head">
+            <div>
+              <h2 id="task-heading">Today's list</h2>
+              <p class="card-copy">A home for the next small step.</p>
+            </div>
+            <span class="count-pill" id="taskCount">0 open</span>
+          </div>
+
+          <form class="task-form" id="taskForm" autocomplete="off">
+            <label class="sr-only" for="taskInput">Add a task</label>
+            <input class="task-input" id="taskInput" name="task" type="text" maxlength="120" placeholder="Add a small task…" autocomplete="off">
+            <button class="btn btn-add" type="submit">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                <path d="M12 5v14M5 12h14"/>
+              </svg>
+              <span>Add</span>
+            </button>
+          </form>
+
+          <div class="task-body">
+            <ul class="task-list" id="taskList" hidden></ul>
+            <div class="empty-state" id="taskEmpty">
+              <div class="empty-icon" aria-hidden="true">
+                <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 27V15"/>
+                  <path d="M16 17c0-6-4-9-9-9 0 6 3.5 9 9 9Z"/>
+                  <path d="M16 13c0-5 3.5-8 9-8 0 5.5-3.2 8-9 8Z"/>
+                </svg>
+              </div>
+              <p class="empty-title">Nothing here yet.</p>
+              <p class="empty-copy">Add one small thing to begin.</p>
+            </div>
+          </div>
+
+          <div class="task-foot">
+            <p class="task-tip"><kbd>Space</kbd> starts or pauses the timer.</p>
+            <button class="text-btn" id="clearDoneBtn" type="button" disabled hidden>Clear finished</button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <p class="footer-note">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/>
+          <path d="M8.2 10.5V8a3.8 3.8 0 0 1 7.6 0v2.5"/>
+        </svg>
+        Your timer and tasks stay in this browser. No account. No tracking.
+      </p>
+      <button class="text-btn clear-data" id="clearDataBtn" type="button">Clear all data</button>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
